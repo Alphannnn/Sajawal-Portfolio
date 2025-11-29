@@ -45,7 +45,7 @@ const Footer = () => {
   // -----------------------------------------------------
   // FORM SUBMIT FUNCTION — BACKEND SE CONNECTED
   // -----------------------------------------------------
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setStatus("");

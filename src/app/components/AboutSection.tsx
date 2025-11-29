@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 
 const AboutSection = () => {
   const sectionRef = useRef<HTMLDivElement | null>(null);
@@ -18,7 +19,6 @@ const AboutSection = () => {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Generate stars only on client to fix hydration error
     setClientStars(
       [...Array(13)].map((_, i) => ({
         width: 10 + i * 3,
@@ -29,7 +29,6 @@ const AboutSection = () => {
       }))
     );
 
-    // Title Animation
     gsap.fromTo(
       titleRef.current,
       { y: 100, opacity: 0 },
@@ -45,7 +44,6 @@ const AboutSection = () => {
       }
     );
 
-    // Intro Animation
     gsap.fromTo(
       introRef.current,
       { y: 100, opacity: 0, filter: "blur(10px)" },
@@ -62,7 +60,6 @@ const AboutSection = () => {
       }
     );
 
-    // Stars Animation
     starsRef.current.forEach((star, index) => {
       const direction = index % 2 === 0 ? 1 : -1;
       const speed = 0.5 + Math.random() * 0.5;
@@ -81,18 +78,14 @@ const AboutSection = () => {
       });
     });
 
-    // Marquee Animation
     const track = marqueeRef.current;
     let marqueeTween: gsap.core.Tween | null = null;
 
     const startMarquee = () => {
       if (!track) return;
-
       const totalWidth = track.scrollWidth;
       const singleWidth = totalWidth / 2;
-
       marqueeTween?.kill();
-
       marqueeTween = gsap.to(track, {
         x: -singleWidth,
         ease: "none",
@@ -109,12 +102,10 @@ const AboutSection = () => {
     if (track) {
       const imgs = Array.from(track.querySelectorAll("img"));
       let loaded = 0;
-
       imgs.forEach((img) => {
         if (img.complete) loaded++;
         else img.addEventListener("load", () => ++loaded);
       });
-
       const check = setInterval(() => {
         if (loaded === imgs.length) {
           startMarquee();
@@ -130,9 +121,7 @@ const AboutSection = () => {
   }, []);
 
   const addToStars = (el: HTMLDivElement | null) => {
-    if (el && !starsRef.current.includes(el)) {
-      starsRef.current.push(el);
-    }
+    if (el && !starsRef.current.includes(el)) starsRef.current.push(el);
   };
 
   const logos = [
@@ -197,11 +186,16 @@ const AboutSection = () => {
           .
         </h3>
 
-        <img
-          className="lg:h-[30rem] md:h-[15rem] h-[20rem] mix-blend-lighten mt-8 md:mt-0"
-          src="/images/m.jpg"
-          alt="Umama Khan"
-        />
+        {/* Image optimized with next/image */}
+        <div className="relative lg:h-[30rem] md:h-[15rem] h-[20rem] w-[100%] md:w-[40%] mt-8 md:mt-0">
+          <Image
+            src="/images/m.jpg"
+            alt="Umama Khan"
+            fill
+            style={{ objectFit: "cover" }}
+            priority
+          />
+        </div>
       </div>
 
       {/* Logos Marquee */}
@@ -212,13 +206,14 @@ const AboutSection = () => {
             className="flex gap-16 items-center whitespace-nowrap"
           >
             {[...logos, ...logos].map((logo, idx) => (
-              <img
+              <Image
                 key={idx}
                 src={logo}
                 alt="tech-logo"
-                className="h-16 w-auto object-contain"
-                loading="lazy"
-                draggable={false}
+                width={64}
+                height={64}
+                className="object-contain"
+                priority
               />
             ))}
           </div>

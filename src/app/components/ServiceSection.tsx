@@ -1,7 +1,9 @@
 "use client";
+
 import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 
 const ServicesSection = () => {
   const cardsRef = useRef<HTMLDivElement[]>([]);
@@ -9,7 +11,6 @@ const ServicesSection = () => {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Faster animation with stagger
     gsap.fromTo(
       cardsRef.current,
       { y: 50, opacity: 0, scale: 0.85 },
@@ -19,7 +20,7 @@ const ServicesSection = () => {
         scale: 1,
         duration: 0.5,
         ease: "power2.out",
-        stagger: 0.08, // slightly staggered for smooth effect
+        stagger: 0.08,
         scrollTrigger: {
           trigger: cardsRef.current[0],
           start: "top 85%",
@@ -29,7 +30,7 @@ const ServicesSection = () => {
       }
     );
 
-    return () => ScrollTrigger.getAll().forEach(t => t.kill());
+    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
   }, []);
 
   const skillsGrouped = [
@@ -59,9 +60,21 @@ const ServicesSection = () => {
 
       <div className="grid md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-10 max-w-6xl mx-auto">
         {skillsGrouped.map((skill, i) => (
-          <div key={i} ref={addToCards} className="bg-white/10 backdrop-blur-lg p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-[1.03]">
+          <div
+            key={i}
+            ref={addToCards}
+            className="bg-white/10 backdrop-blur-lg p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-[1.03]"
+          >
             <div className="flex flex-col items-center text-center">
-              <img src={skill.icon} alt={skill.name} className="h-20 w-20 object-contain mb-4" />
+              <div className="h-20 w-20 relative mb-4">
+                <Image
+                  src={skill.icon}
+                  alt={skill.name}
+                  fill
+                  style={{ objectFit: "contain" }}
+                  priority
+                />
+              </div>
               <h3 className="text-xl font-semibold text-white">{skill.name}</h3>
               <p className="text-purple-200 mt-2 text-sm">{skill.desc}</p>
             </div>
