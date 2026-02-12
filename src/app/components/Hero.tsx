@@ -20,10 +20,9 @@ const HeroSection = () => {
   });
 
 const socialLinks: { icon: React.ReactNode; link: string }[] = [
-    { icon: <IoLogoWhatsapp />, link: "https://wa.me/923208083931" },
-    { icon: <FaLinkedin />, link: "https://www.linkedin.com/in/umama-khan-339734381/" },
-    { icon: <FaInstagram />, link: "https://www.instagram.com/umi_khan125" },
-    { icon: <FaGithub />, link: "https://github.com/umikhannn789-crypto" },
+    { icon: <IoLogoWhatsapp />, link: "https://wa.me/923064869689" },
+    { icon: <FaLinkedin />, link: "https://www.linkedin.com/in/sajawal-baig-7429ba360/" }, 
+    { icon: <FaGithub />, link: "https://github.com/sajawalbaig007" },
   ];
 
   return (
@@ -52,7 +51,7 @@ const socialLinks: { icon: React.ReactNode; link: string }[] = [
           transition={{ type: "spring", stiffness: 40, damping: 25, delay: 1.8 }}
           className="text-xl md:text-1xl lg:text-2xl text-purple-200 max-w-2xl mb-6"
         >
-          Hi, I’m <span className="font-bold text-white">Umama Khan</span>, a passionate{" "}
+          Hi, I’m <span className="font-bold text-white">Sajawal</span>, a passionate{" "}
           <span className="font-semibold text-purple-400">Full Stack Web Developer</span>.
           I craft responsive and production-ready web applications using modern
           technologies, delivering high-quality, scalable solutions for businesses and

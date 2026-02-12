@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Umama portfolio",
-  description: "Portfolio of Umama Khan",
+  title: "Sajawal Portfolio",
+  description: "Portfolio of Sajawal Portfolio",
   icons: {
     icon: "/logo.ico",
   },

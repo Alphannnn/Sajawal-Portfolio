@@ -13,10 +13,9 @@ const Footer = () => {
   const [status, setStatus] = useState("");
 
   const socialLinks = [
-    { icon: <IoLogoWhatsapp />, link: "https://wa.me/93208083931" },
-    { icon: <FaLinkedin />, link: "https://www.linkedin.com/in/umama-khan-339734381/" },
-    { icon: <FaInstagram />, link: "https://www.instagram.com/umi_khan125" },
-    { icon: <FaGithub />, link: "https://github.com/umikhannn789-crypto" },
+     { icon: <IoLogoWhatsapp />, link: "https://wa.me/923064869689" },
+    { icon: <FaLinkedin />, link: "https://www.linkedin.com/in/sajawal-baig-7429ba360/" }, 
+    { icon: <FaGithub />, link: "https://github.com/sajawalbaig007" },
   ];
 
   useEffect(() => {
@@ -89,19 +88,19 @@ const Footer = () => {
             <p className="text-white">
               📞 Phone:{" "}
               <a
-                href="tel:+923208083931"
+                href="tel:+923064869689"
                 className="text-purple-400 hover:underline"
-              >
-                +92 320 8083931
+              > 
+               +92 306 4869689
               </a>
             </p>
             <p className="text-white">
               📧 Email:{" "}
               <a
-                href="mailto:umikhannn789@gmail.com"
+                href="mailto:sajawalbaig007@gmail.com"
                 className="text-purple-400 hover:underline"
               >
-                umikhannn789@gmail.com
+                 sajawalbaig007@gmail.com
               </a>
             </p>
           </div>
@@ -165,7 +164,7 @@ const Footer = () => {
       </div>
 
       <div className="text-center text-purple-200 mt-10 text-sm">
-        &copy; {new Date().getFullYear()} Umama Khan. All rights reserved.
+        &copy; {new Date().getFullYear()} Sajawal Baig. All rights reserved.
       </div>
     </footer>
   );

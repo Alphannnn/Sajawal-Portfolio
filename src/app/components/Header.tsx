@@ -30,7 +30,7 @@ const Header = () => {
           className="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 cursor-pointer"
           onClick={() => scrollToSection("home")}
         >
-          Umama Khan
+          Sajawal Baig
         </motion.h1>
 
         {/* Desktop Menu */}

@@ -124,16 +124,22 @@ const AboutSection = () => {
     if (el && !starsRef.current.includes(el)) starsRef.current.push(el);
   };
 
-  const logos = [
-    "https://cdn.worldvectorlogo.com/logos/html-1.svg",
-    "https://cdn.worldvectorlogo.com/logos/css-3.svg",
-    "https://cdn.worldvectorlogo.com/logos/javascript-1.svg",
-    "https://cdn.worldvectorlogo.com/logos/tailwind-css-2.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg",
-    "https://cdn.worldvectorlogo.com/logos/bootstrap-5-1.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg",
-    "https://cdn.worldvectorlogo.com/logos/github-icon-1.svg",
-  ];
+ const logos = [
+  "https://cdn.worldvectorlogo.com/logos/html-1.svg",
+  "https://cdn.worldvectorlogo.com/logos/css-3.svg",
+  "https://cdn.worldvectorlogo.com/logos/javascript-1.svg",
+  "https://cdn.worldvectorlogo.com/logos/tailwind-css-2.svg",
+  "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg",
+  "https://cdn.worldvectorlogo.com/logos/bootstrap-5-1.svg",
+  "https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg",
+  "https://cdn.worldvectorlogo.com/logos/github-icon-1.svg",
+
+  // ✅ Newly Added
+  "https://cdn.worldvectorlogo.com/logos/express-109.svg",
+  "https://cdn.worldvectorlogo.com/logos/next-js.svg",
+  "https://cdn.worldvectorlogo.com/logos/mongodb-icon-1.svg",
+  "https://cdn.worldvectorlogo.com/logos/typescript.svg",
+];
 
   return (
     <section
@@ -176,12 +182,12 @@ const AboutSection = () => {
         className="mt-16 w-full flex md:flex-row flex-col justify-between lg:px-24 px-9 items-center opacity-0"
       >
         <h3 className="text-sm md:text-2xl text-purple-200 z-50 lg:max-w-[45rem] max-w-[27rem] tracking-wider">
-          Hi, I’m <span className="font-bold text-white">Umama Khan</span>, a
+          Hi, I’m <span className="font-bold text-white">Sajawal Baig</span>, a
           Full Stack Web Developer passionate about building responsive,
           performant, and visually stunning web applications. I specialize in
           creating seamless user experiences using{" "}
           <span className="font-semibold text-purple-400">
-            React.js, Next.js, Tailwind, and modern web technologies
+            React.js, Next.js, Tailwind, Express, MongoDB and modern web technologies
           </span>
           .
         </h3>
@@ -189,7 +195,7 @@ const AboutSection = () => {
         {/* Image optimized with next/image */}
         <div className="relative lg:h-[30rem] md:h-[15rem] h-[20rem] w-[100%] md:w-[40%] mt-8 md:mt-0">
           <Image
-            src="/images/m.jpg"
+            src="/images/boy.png"
             alt="Umama Khan"
             fill
             style={{ objectFit: "cover" }}

@@ -4,6 +4,7 @@ import HeroSection from './components/Hero'
 import AboutSection from './components/AboutSection'
 import ServicesSection from './components/ServiceSection'
 import Contact from './components/Contact'
+import Projects from './components/Porjects'
 
 function page() {
   return (
@@ -11,6 +12,7 @@ function page() {
       <Header/>
       <HeroSection/>
       <AboutSection/>
+      <Projects/>
       <ServicesSection/>
       <Contact/>
     </>
